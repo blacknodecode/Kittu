@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Kittu 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a0033, #05010d 60%, #000);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    /* Rain Background */
+    .rain {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .drop {
+      position: absolute;
+      bottom: 100%;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(transparent, rgba(255,255,255,0.8));
+      animation: rainFall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes rainFall {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(120vh);
+      }
+    }
+
+    /* Main Card */
+    .container {
+      position: relative;
+      z-index: 3;
+      width: 90%;
+      max-width: 850px;
+      text-align: center;
+      padding: 40px 25px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow:
+        0 0 30px rgba(255, 0, 128, 0.25),
+        0 0 80px rgba(0, 180, 255, 0.15),
+        inset 0 0 25px rgba(255,255,255,0.05);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .title {
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow:
+        0 0 5px #ff4da6,
+        0 0 10px #ff4da6,
+        0 0 20px #ff4da6,
+        0 0 40px #ff1a8c,
+        0 0 80px #ff1a8c;
+      transform: perspective(600px) rotateX(12deg);
+      animation: glowPulse 2s infinite alternate, zoomIn 2s ease;
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow:
+          0 0 5px #ff66b3,
+          0 0 12px #ff66b3,
+          0 0 22px #ff66b3,
+          0 0 42px #ff1a8c;
+      }
+      to {
+        text-shadow:
+          0 0 10px #ffffff,
+          0 0 20px #ff80bf,
+          0 0 35px #ff4da6,
+          0 0 60px #ff0066,
+          0 0 100px #ff0066;
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.6) perspective(600px) rotateX(40deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) perspective(600px) rotateX(12deg);
+      }
+    }
+
+    .message {
+      font-size: clamp(1rem, 2.3vw, 1.5rem);
+      line-height: 1.8;
+      color: #f5eaff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.2);
+      margin-bottom: 30px;
+      animation: fadeUp 2.5s ease;
+    }
+
+    .message span {
+      color: #ff8bd1;
+      font-weight: bold;
+      text-shadow: 0 0 12px #ff4da6;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(45deg, #ff0066, #7a00ff);
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+      transition: 0.3s ease;
+      animation: fadeUp 3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 0 20px rgba(255, 0, 128, 0.6),
+        0 0 50px rgba(122, 0, 255, 0.5);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      color: #ff4da6;
+      animation: floatHeart 4s linear forwards;
+      pointer-events: none;
+      z-index: 5;
+      text-shadow: 0 0 15px #ff4da6;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-180px) scale(1.8) rotate(25deg);
+      }
+    }
+
+    .bottom-text {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #d9b3ff;
+      opacity: 0.85;
+      animation: blinkText 2s infinite;
+    }
+
+    @keyframes blinkText {
+      0%, 100% {
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px white;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 28px 18px;
+        border-radius: 22px;
+      }
+
+      .message {
+        line-height: 1.6;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="rain" id="rain"></div>
+
+  <div class="container">
+    <h1 class="title">Sorry Kittu </h1>
+
+    <p class="message">
+      <span>Kittu,</span><br><br>
+      Mujhse jo bhi galti hui uske liye dil se <span>sorry</span>...
+      Please gussa mat raho... tum meri smile ho, meri peace ho. 💖<br><br>
+      <span>I am really sorry, Kittu...</span>
+    </p>
+
+    <button class="btn" onclick="showLove()">Forgive Me 💕</button>
+    <div class="bottom-text">Made with true feelings ✨</div>
+  </div>
+
+  <script>
+    // Rain generator
+    const rain = document.getElementById("rain");
+    for (let i = 0; i < 140; i++) {
+      const drop = document.createElement("div");
+      drop.classList.add("drop");
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration = (Math.random() * 1 + 0.6) + "s";
+      drop.style.animationDelay = Math.random() * 2 + "s";
+      drop.style.opacity = Math.random();
+      drop.style.height = (Math.random() * 60 + 40) + "px";
+      rain.appendChild(drop);
+    }
+
+    // Stars generator
+    const stars = document.getElementById("stars");
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+      stars.appendChild(star);
+    }
+
+    // Heart animation on button click
+    function showLove() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = (window.innerWidth / 2 + (Math.random() * 200 - 100)) + "px";
+        heart.style.top = (window.innerHeight / 2 + 80 + (Math.random() * 50 - 25)) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+
+      alert("Kittu, please mujhe maaf kar do 💕");
+    }
+  </script>
+</body>
+</html>
